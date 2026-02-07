@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>PROJECT GRAVEYARD // EXECUTIVE ARCHIVE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+    
+    <style>
+        :root { 
+            --bg: #ffffff; 
+            --text: #1a1a1a; 
+            --accent: #000000; 
+            --subtle: #f4f4f4;
+            --border: #e5e5e5;
+            --highlight: #d93025; 
+        }
+
+        * { box-sizing: border-box; transition: all 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94); scroll-behavior: smooth; }
+        
+        body { 
+            background: var(--bg); 
+            color: var(--text); 
+            font-family: 'Inter', sans-serif; 
+            margin: 0; 
+            line-height: 1.5; 
+            overflow-x: hidden;
+        }
+
+        /* --- NAVIGATION --- */
+        nav { 
+            position: fixed; top: 0; width: 100%; padding: 20px 50px; 
+            display: flex; justify-content: space-between; align-items: center;
+            background: rgba(255,255,255,0.98); border-bottom: 1px solid var(--border); 
+            z-index: 1000;
+        }
+        .logo { font-family: 'Playfair Display'; font-weight: 700; font-size: 1.4rem; letter-spacing: -0.5px; }
+        .nav-links { display: flex; align-items: center; gap: 30px; }
+        .nav-links a { 
+            text-decoration: none; color: #555; font-size: 0.8rem; font-weight: 600; 
+            text-transform: uppercase; letter-spacing: 0.5px;
+        }
+        .nav-links a:hover { color: black; }
+        .btn-black { 
+            background: black; color: white; padding: 12px 24px; 
+            font-size: 0.75rem; font-weight: 700; border: none; cursor: pointer;
+            text-transform: uppercase; letter-spacing: 1px;
+        }
+        .btn-black:hover { background: #333; transform: translateY(-2px); }
+
+        /* --- HERO --- */
+        header { 
+            padding: 180px 50px 100px 50px; 
+            max-width: 1400px; margin: 0 auto;
+            border-bottom: 1px solid var(--border);
+        }
+        .hero-tag { font-family: 'JetBrains Mono'; font-size: 0.7rem; color: #888; margin-bottom: 20px; display: block; }
+        h1 { 
+            font-family: 'Playfair Display'; font-size: 5rem; margin: 0 0 30px 0; 
+            line-height: 1; letter-spacing: -2px; color: #111;
+        }
+        .subtitle { font-size: 1.25rem; color: #555; max-width: 600px; margin-bottom: 50px; font-weight: 300; }
+        
+        /* --- STATS --- */
+        .stats-section { padding: 80px 50px; border-bottom: 1px solid var(--border); background: #fafafa; }
+        .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; max-width: 1400px; margin: 0 auto; }
+        .stat-box { cursor: pointer; padding: 20px; border: 1px solid transparent; }
+        .stat-box:hover { background: white; border-color: #ddd; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .stat-box.active-filter { border: 1px solid black; background: white; }
+        .stat-box h3 { font-family: 'JetBrains Mono'; font-size: 0.8rem; color: #666; margin-bottom: 15px; }
+        .progress-bar { width: 100%; height: 4px; background: #ddd; margin-bottom: 10px; }
+        .fill { height: 100%; background: black; }
+        .stat-num { font-size: 2.5rem; font-family: 'Playfair Display'; font-weight: 700; }
+
+        /* --- ARCHIVE --- */
+        section { padding: 100px 50px; border-bottom: 1px solid var(--border); max-width: 1400px; margin: 0 auto; }
+        .section-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 60px; }
+        h2 { font-family: 'Playfair Display'; font-size: 3rem; margin: 0; }
+        
+        .filter-controls { display: flex; gap: 10px; margin-bottom: 40px; flex-wrap: wrap; }
+        .filter-btn {
+            background: transparent; border: 1px solid #ccc; padding: 8px 16px;
+            font-family: 'JetBrains Mono'; font-size: 0.75rem; cursor: pointer;
+            text-transform: uppercase; color: #666;
+        }
+        .filter-btn:hover, .filter-btn.active { background: black; color: white; border-color: black; }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 40px; }
+        
+        .card { 
+            border: 1px solid var(--border); background: white; cursor: pointer; 
+            display: flex; flex-direction: column; height: 100%;
+        }
+        .card:hover { border-color: black; box-shadow: 0 20px 40px rgba(0,0,0,0.05); }
+        .card-img { height: 240px; background: #eee; overflow: hidden; position: relative; }
+        .card-img img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%); transition: 0.5s; }
+        .card:hover img { filter: grayscale(0%); transform: scale(1.05); }
+        .card-body { padding: 30px; flex-grow: 1; }
+        .card-meta { font-family: 'JetBrains Mono'; font-size: 0.7rem; color: #999; margin-bottom: 15px; display: flex; justify-content: space-between; }
+        .card-title { font-size: 1.5rem; font-weight: 600; margin: 0 0 10px 0; font-family: 'Playfair Display'; }
+        .card-desc { font-size: 0.95rem; color: #666; line-height: 1.6; margin-bottom: 20px; }
+        
+        .confessional { 
+            background: #fafafa; padding: 15px; border-left: 2px solid #000; 
+            margin-top: auto; font-size: 0.85rem; color: #444; font-style: italic;
+        }
+        .confessional strong { display: block; font-family: 'JetBrains Mono'; font-size: 0.65rem; color: #999; margin-bottom: 5px; font-style: normal; text-transform: uppercase; }
+
+        /* --- EULOGY --- */
+        .featured-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .feat-img { width: 100%; aspect-ratio: 4/3; background: #eee; object-fit: cover; }
+        blockquote { font-size: 1.8rem; font-family: 'Playfair Display'; font-style: italic; border-left: 4px solid black; padding-left: 30px; margin: 30px 0; }
+
+        /* --- FAQ --- */
+        .faq-container { max-width: 800px; }
+        .faq-item { border-bottom: 1px solid var(--border); }
+        .faq-question { 
+            padding: 25px 0; font-size: 1.2rem; font-weight: 500; cursor: pointer; 
+            display: flex; justify-content: space-between; font-family: 'Playfair Display';
+        }
+        .faq-answer { 
+            height: 0; overflow: hidden; color: #666; font-size: 1rem; line-height: 1.6;
+        }
+        .faq-item.active .faq-answer { height: auto; padding-bottom: 25px; }
+        .faq-item.active .faq-question { color: var(--highlight); }
+
+        /* --- FOOTER --- */
+        footer { background: #0a0a0a; color: white; padding: 80px 50px; }
+        .footer-content { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 60px; }
+        .footer-brand h4 { font-family: 'Playfair Display'; font-size: 1.5rem; margin: 0 0 20px 0; }
+        .footer-links a { display: block; color: #888; text-decoration: none; margin-bottom: 12px; font-size: 0.9rem; transition: color 0.2s; }
+        .footer-links a:hover { color: white; }
+        .social-btn { display: inline-block; margin-right: 15px; color: white; text-decoration: none; border-bottom: 1px solid #333; padding-bottom: 2px; }
+        .social-btn:hover { border-color: white; }
+
+        /* --- MODALS --- */
+        .modal { 
+            position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 5000;
+            display: none; align-items: center; justify-content: center; backdrop-filter: blur(8px);
+        }
+        .modal-content { 
+            background: white; width: 700px; max-width: 90%; max-height: 80vh; 
+            overflow-y: auto; padding: 50px; position: relative; 
+        }
+        .close-modal { position: absolute; top: 20px; right: 20px; cursor: pointer; font-size: 1.5rem; }
+        
+        .legal-text { font-family: 'JetBrains Mono'; font-size: 0.85rem; color: #444; white-space: pre-wrap; }
+        input, textarea, select { width: 100%; padding: 15px; border: 1px solid #ccc; margin-bottom: 20px; font-family: 'Inter'; font-size: 1rem; background: white;}
+        input:focus, textarea:focus, select:focus { border-color: black; outline: none; }
+        
+        /* Death Certificate Template */
+        #deathCertificateTemplate {
+            width: 800px; height: 600px; padding: 60px;
+            background: #fff; border: 15px solid #000;
+            position: fixed; top: -9999px; left: -9999px; /* Hide */
+            font-family: 'Playfair Display', serif;
+            text-align: center; color: #000;
+            z-index: 0;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+        }
+        #deathCertificateTemplate h1 { font-size: 4rem; text-transform: uppercase; letter-spacing: 5px; margin-bottom: 10px; border-bottom: 2px solid #000; display: inline-block; }
+        #deathCertificateTemplate h2 { font-family: 'JetBrains Mono'; font-size: 1.5rem; margin-bottom: 40px; color: #555; }
+        #deathCertificateTemplate p { font-size: 1.2rem; margin: 10px 0; font-family: 'Inter'; }
+        #deathCertificateTemplate .cert-name { font-size: 3.5rem; font-weight: 700; margin: 20px 0; }
+        #deathCertificateTemplate .cert-cause { font-family: 'JetBrains Mono'; font-size: 1.2rem; background: black; color: white; padding: 5px 15px; display: inline-block; }
+        #deathCertificateTemplate .cert-seal { margin-top: 50px; border: 3px solid black; border-radius: 50%; width: 100px; height: 100px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono'; font-size: 0.7rem; transform: rotate(-15deg); }
+
+        #downloadBtnArea { display: none; text-align: center; margin-top: 20px; padding-top: 20px; border-top: 1px solid #eee; }
+
+        /* --- REDESIGNED PROJECT DETAIL MODAL --- */
+        #projectDetailModal .modal-content {
+            width: 900px; max-width: 95%; height: 85vh; padding: 0; 
+            background: #fdfdfd; 
+            border: 1px solid #ccc;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .autopsy-header {
+            background: #111; color: white; padding: 15px 30px;
+            display: flex; justify-content: space-between; align-items: center;
+            font-family: 'JetBrains Mono'; font-size: 0.8rem; letter-spacing: 1px;
+        }
+
+        .autopsy-body {
+            display: flex; height: 100%; overflow: hidden;
+        }
+
+        /* Left Side: Evidence */
+        .autopsy-evidence {
+            width: 45%; background: #f0f0f0; padding: 40px;
+            border-right: 1px solid #ddd;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            position: relative;
+        }
+        
+        .evidence-photo-wrapper {
+            background: white; padding: 15px 15px 50px 15px; 
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            transform: rotate(-2deg);
+            position: relative;
+        }
+        .evidence-photo { width: 100%; height: 250px; object-fit: cover; filter: grayscale(100%); border: 1px solid #eee; }
+        
+        /* THE STAMP */
+        .stamp-overlay {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-15deg);
+            border: 5px solid var(--highlight); color: var(--highlight);
+            font-family: 'JetBrains Mono'; font-weight: 700; font-size: 2rem;
+            padding: 10px 20px; text-transform: uppercase; letter-spacing: 5px;
+            opacity: 0.8; pointer-events: none; mix-blend-mode: multiply;
+        }
+
+        /* Right Side: Report */
+        .autopsy-report {
+            width: 55%; padding: 50px; overflow-y: auto;
+        }
+
+        .report-label { font-family: 'JetBrains Mono'; font-size: 0.65rem; color: #999; letter-spacing: 1px; margin-bottom: 5px; display: block; text-transform: uppercase; }
+        .report-title { font-family: 'Playfair Display'; font-size: 3rem; margin: 0 0 20px 0; line-height: 1; border-bottom: 2px solid #000; padding-bottom: 20px; }
+        
+        .report-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 30px; }
+        .report-data { background: #fff; border: 1px solid #eee; padding: 15px; }
+        .report-data-val { font-family: 'JetBrains Mono'; font-weight: 700; font-size: 0.9rem; }
+
+        .report-section { margin-bottom: 30px; }
+        .report-text { font-size: 1rem; line-height: 1.7; color: #444; }
+
+        /* Typewriter style for confessional */
+        .report-confessional {
+            font-family: 'Courier New', Courier, monospace;
+            background: #fff; border: 1px dashed #999; padding: 20px;
+            font-size: 0.9rem; color: #333; position: relative;
+        }
+        .report-confessional::before {
+            content: 'EXHIBIT A: FOUNDER STATEMENT';
+            position: absolute; top: -10px; left: 20px; background: #fdfdfd; padding: 0 10px;
+            font-family: 'JetBrains Mono'; font-size: 0.6rem; color: #999;
+        }
+
+        .report-last-words {
+            margin-top: 40px; text-align: center;
+        }
+        .last-words-text { font-family: 'Playfair Display'; font-style: italic; font-size: 1.4rem; color: #000; }
+
+        @media (max-width: 800px) {
+            .autopsy-body { flex-direction: column; overflow-y: auto; }
+            .autopsy-evidence, .autopsy-report { width: 100%; height: auto; border: none; }
+            #projectDetailModal .modal-content { height: 90vh; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="deathCertificateTemplate">
+        <h1>Certificate of Death</h1>
+        <h2>PROJECT GRAVEYARD ARCHIVE</h2>
+        <p>This document certifies the untimely end of:</p>
+        <div class="cert-name" id="dcName">PROJECT NAME</div>
+        <p>Date of Demise: <span id="dcDate">2026</span></p>
+        <p>Cause of Death:</p>
+        <div class="cert-cause" id="dcCause">RUNNING OUT OF MONEY</div>
+        <div class="cert-seal">OFFICIAL<br>FAILURE</div>
+        <p style="margin-top: 40px; font-size: 0.9rem; font-style: italic;">"Better to have tried and failed than to have never tried at all."</p>
+    </div>
+
+    <nav>
+        <div class="logo">PROJECT GRAVEYARD.</div>
+        <div class="nav-links">
+            <a href="#stats">The Data</a>
+            <a href="#archive">Archive</a>
+            <a href="#eulogy">Featured</a>
+            <a href="#faq">FAQ</a>
+            <button class="btn-black" onclick="openModal('submitModal')">+ Bury Project</button>
+        </div>
+    </nav>
+
+    <header>
+        <span class="hero-tag">EST. 2026 // VOL. 6</span>
+        <h1>The Archive of<br>Beautiful Failures.</h1>
+        <p class="subtitle">We celebrate the courage to try and the inevitable doom of bad market research. A curated collection of things that didn't work.</p>
+        <div style="display:flex; gap:20px;">
+            <button class="btn-black" onclick="window.location.href='#archive'">Browse Collection</button>
+            <button class="btn-black" style="background:white; color:black; border:1px solid black;" onclick="openModal('aboutModal')">Our Mission</button>
+        </div>
+    </header>
+
+    <div id="stats" class="stats-section">
+        <div class="stats-grid">
+            <div class="stat-box" onclick="filterByCause('No Money', this)">
+                <h3>CAUSE OF DEATH: NO MONEY</h3>
+                <div class="progress-bar"><div class="fill" style="width: 65%"></div></div>
+                <div class="stat-num">65%</div>
+            </div>
+            <div class="stat-box" onclick="filterByCause('Boredom', this)">
+                <h3>CAUSE OF DEATH: BOREDOM</h3>
+                <div class="progress-bar"><div class="fill" style="width: 22%"></div></div>
+                <div class="stat-num">22%</div>
+            </div>
+            <div class="stat-box" onclick="filterByCause('Lawsuits', this)">
+                <h3>CAUSE OF DEATH: LAWSUITS</h3>
+                <div class="progress-bar"><div class="fill" style="width: 13%"></div></div>
+                <div class="stat-num">13%</div>
+            </div>
+        </div>
+    </div>
+
+    <section id="archive">
+        <div class="section-head">
+            <h2>The Collection</h2>
+            <span style="font-family:'JetBrains Mono'">SORT BY: RECENT DECAY</span>
+        </div>
+
+        <div class="filter-controls">
+            <button class="filter-btn active" onclick="filterProjects('all', this)">All Sectors</button>
+            <button class="filter-btn" onclick="filterProjects('SaaS', this)">SaaS</button>
+            <button class="filter-btn" onclick="filterProjects('Hardware', this)">Hardware</button>
+            <button class="filter-btn" onclick="filterProjects('Web3', this)">Web3</button>
+            <button class="filter-btn" onclick="filterProjects('E-commerce', this)">E-commerce</button>
+        </div>
+
+        <div class="grid" id="projectGrid"></div>
+    </section>
+
+    <section id="eulogy" style="background: #fdfdfd;">
+        <div class="featured-layout">
+            <div>
+                <span class="hero-tag">EULOGY OF THE MONTH</span>
+                <h2>The AI Toaster.</h2>
+                <blockquote>"We thought people wanted their toast to recognize them. We were wrong. They just wanted toast."</blockquote>
+                <p>Founded in 2024, burned (literally) in 2025. This project consumed $400,000 in VC funding before realizing that bread is actually quite simple.</p>
+                <button class="btn-black" style="margin-top:20px;">Read Full Case Study</button>
+            </div>
+            <img src="https://images.unsplash.com/photo-1516414447565-b14be0adf13e?w=800" class="feat-img">
+        </div>
+    </section>
+
+    <section id="faq">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-container">
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">Can I delete a submission? <span>+</span></div>
+                <div class="faq-answer"><br>No. Once it's buried, it stays buried. This is an archive, not a whiteboard. Think carefully before you commit your failure to history.</div>
+            </div>
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">Do you steal these ideas? <span>+</span></div>
+                <div class="faq-answer"><br>Why would we want them? They failed. We are in the business of lessons, not recycling bad business plans.</div>
+            </div>
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">Is this anonymous? <span>+</span></div>
+                <div class="faq-answer"><br>Yes, unless you choose to put your real name in the description. We respect the privacy of the defeated.</div>
+            </div>
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">Can I invest in a dead project? <span>+</span></div>
+                <div class="faq-answer"><br>Technically yes, but we advise against it. It's called "dead" for a reason.</div>
+            </div>
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">How do I contact the founder? <span>+</span></div>
+                <div class="faq-answer"><br>You can leave a respectful nod on their project card. If they want to be found, they will emerge from the shadows.</div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h4>PROJECT GRAVEYARD.</h4>
+                <p style="color:#666; font-size:0.9rem;">The final resting place for ambition.<br>© 2026 Archive Inc.</p>
+                <div style="margin-top:20px;">
+                    <a href="https://instagram.com" target="_blank" class="social-btn">Instagram ↗</a>
+                    <a href="https://twitter.com" target="_blank" class="social-btn">Twitter / X ↗</a>
+                    <a href="https://linkedin.com" target="_blank" class="social-btn">LinkedIn ↗</a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <span class="hero-tag">PLATFORM</span>
+                <a href="#">The Archive</a>
+                <a href="#">Submit Project</a>
+                <a href="#">Donate</a>
+                <a href="#">API Docs</a>
+            </div>
+            <div class="footer-links">
+                <span class="hero-tag">LEGAL</span>
+                <a href="javascript:void(0)" onclick="openLegal('terms')">Terms of Service</a>
+                <a href="javascript:void(0)" onclick="openLegal('privacy')">Privacy Policy</a>
+                <a href="javascript:void(0)" onclick="openLegal('disclaimer')">Emotional Disclaimer</a>
+            </div>
+        </div>
+    </footer>
+
+    <div id="submitModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('submitModal')">×</span>
+            <h2>Bury a Project</h2>
+            <p style="color:#666; margin-bottom:30px;">Fill out the death certificate.</p>
+            <form onsubmit="handleSubmit(event)" id="deathForm">
+                <input type="text" id="pTitle" placeholder="Project Name" required>
+                <select id="pSector" required>
+                    <option value="" disabled selected>Select Sector</option>
+                    <option value="SaaS">SaaS</option>
+                    <option value="Hardware">Hardware</option>
+                    <option value="Web3">Web3</option>
+                    <option value="E-commerce">E-commerce</option>
+                    <option value="Other">Other</option>
+                </select>
+                <input type="text" id="pCause" placeholder="Cause of Death (e.g. Founder Breakup)" required>
+                <input type="text" id="pLastWords" placeholder="Last Words (e.g. 'It works on local')" required>
+                <textarea id="pDesc" rows="4" placeholder="The Eulogy: What was it? Why did it die?" required></textarea>
+                <textarea id="pConfession" rows="2" placeholder="Founder's Confessional: One thing you'd do differently..." required></textarea>
+                <button type="submit" class="btn-black" style="width:100%">Commit to Soil</button>
+            </form>
+            <div id="downloadBtnArea">
+                <p><strong>Burial Confirmed.</strong></p>
+                <button class="btn-black" onclick="downloadCertificate()">Download Death Certificate (PNG)</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="legalModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('legalModal')">×</span>
+            <h2 id="legalTitle">Terms</h2>
+            <div id="legalText" class="legal-text"></div>
+        </div>
+    </div>
+
+    <div id="aboutModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('aboutModal')">×</span>
+            <h2>Our Mission</h2>
+            <p style="font-size:1.1rem; line-height:1.8;">
+                In a world obsessed with unicorns and overnight successes, we are the museum of the 99%. <br><br>
+                Project Graveyard was founded to de-stigmatize failure. We believe that a failed project is just data. It is a lesson wrapped in disappointment. By archiving these attempts, we save others from making the same mistakes.
+            </p>
+        </div>
+    </div>
+
+    <div id="projectDetailModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('projectDetailModal')" style="color:white; z-index:100;">×</span>
+            
+            <div class="autopsy-header">
+                <span id="caseNo">CASE FILE #0000</span>
+                <span>STATUS: ARCHIVED</span>
+            </div>
+
+            <div class="autopsy-body">
+                <div class="autopsy-evidence">
+                    <div class="evidence-photo-wrapper">
+                        <div class="stamp-overlay" id="detailStamp">TERMINATED</div>
+                        <img id="detailImg" src="" class="evidence-photo">
+                    </div>
+                </div>
+
+                <div class="autopsy-report">
+                    <span class="report-label">PROJECT IDENTITY</span>
+                    <h2 id="detailTitle" class="report-title">Title</h2>
+
+                    <div class="report-grid">
+                        <div class="report-data">
+                            <span class="report-label">SECTOR</span>
+                            <div id="detailSector" class="report-data-val">SAAS</div>
+                        </div>
+                        <div class="report-data">
+                            <span class="report-label">PRIMARY CAUSE</span>
+                            <div id="detailCause" class="report-data-val" style="color: var(--highlight);">NO MONEY</div>
+                        </div>
+                    </div>
+
+                    <div class="report-section">
+                        <span class="report-label">AUTOPSY REPORT (DESCRIPTION)</span>
+                        <p id="detailDesc" class="report-text">Lorem ipsum...</p>
+                    </div>
+
+                    <div class="report-section">
+                        <div class="report-confessional">
+                            <p id="detailConfession">"I regret nothing."</p>
+                        </div>
+                    </div>
+
+                    <div class="report-last-words">
+                        <span class="report-label">FAMOUS LAST WORDS</span>
+                        <p id="detailLastWords" class="last-words-text">"It works on my machine."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DATA
+        const projects = [
+            { 
+                title: "DUMBASS BUSINESS", 
+                cause: "Delusion", 
+                desc: "Attempted to sell premium mountain air in jars to people who already live in the mountains. Sales: 0.", 
+                img: "https://images.unsplash.com/photo-1523966211575-eb4a01e7dd51?w=800",
+                sector: "E-commerce",
+                confession: "I should have checked if air was free first.",
+                lastWords: "But the packaging is premium."
+            },
+            { 
+                title: "The Social Toaster", 
+                cause: "Hardware Failure", 
+                desc: "A toaster that prints the morning news on your bread. The ink was toxic. Minor oversight.", 
+                img: "https://images.unsplash.com/photo-1516414447565-b14be0adf13e?w=800",
+                sector: "Hardware",
+                confession: "Edible ink is harder than it looks.",
+                lastWords: "We can patch the firmware."
+            },
+            { 
+                title: "Crypto for Dogs", 
+                cause: "Market Crash", 
+                desc: "A blockchain solution for tracking treat ownership. Dogs cannot use computers.", 
+                img: "https://images.unsplash.com/photo-1510172951991-856a654063f9?w=800",
+                sector: "Web3",
+                confession: "My dog did not understand his private key.",
+                lastWords: "To the moon... or the park."
+            },
+            { 
+                title: "Uber for Napkins", 
+                cause: "No Money", 
+                desc: "On-demand napkin delivery. Delivery cost: $15. Napkin cost: $0.01.", 
+                img: "https://images.unsplash.com/photo-1551817958-c1993e644173?w=800",
+                sector: "SaaS",
+                confession: "Unit economics are real.",
+                lastWords: "We just need more volume."
+            }
+        ];
+
+        // RENDER GRID
+        const grid = document.getElementById('projectGrid');
+        
+        function render(subset = projects) {
+            grid.innerHTML = subset.map(p => `
+                <div class="card" onclick="openProjectDetail('${p.title.replace(/'/g, "\\'")}')">
+                    <div class="card-img"><img src="${p.img}"></div>
+                    <div class="card-body">
+                        <span class="card-meta">
+                            <span>FATAL ERROR: ${p.cause.toUpperCase()}</span>
+                            <span>${p.sector ? p.sector.toUpperCase() : 'UNKNOWN'}</span>
+                        </span>
+                        <div class="card-title">${p.title}</div>
+                        <div class="card-desc">${p.desc}</div>
+                        <div style="font-size:0.8rem; color:#888; margin-bottom:15px; font-family:'JetBrains Mono'">"${p.lastWords || '...' }"</div>
+                        <div class="confessional">
+                            <strong>Founder's Confession:</strong>
+                            "${p.confessional || p.confession || 'I regret nothing.'}"
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // UPDATED: Logic to Open Project Details (With new creative elements)
+        function openProjectDetail(title) {
+            const project = projects.find(p => p.title === title);
+            if (!project) return;
+
+            // Generate Random Case Number for Flavor
+            const randomCase = Math.floor(1000 + Math.random() * 9000);
+            document.getElementById('caseNo').innerText = `CASE FILE #${randomCase}`;
+
+            document.getElementById('detailTitle').innerText = project.title;
+            document.getElementById('detailImg').src = project.img;
+            document.getElementById('detailSector').innerText = (project.sector || 'Unknown').toUpperCase();
+            document.getElementById('detailCause').innerText = project.cause.toUpperCase();
+            document.getElementById('detailDesc').innerText = project.desc;
+            document.getElementById('detailConfession').innerText = `"${project.confessional || project.confession || 'No regrets.'}"`;
+            document.getElementById('detailLastWords').innerText = `"${project.lastWords || '...'}"`;
+            
+            // Set Stamp Text based on cause or generic
+            const stamps = ["TERMINATED", "DECEASED", "VOID", "BANKRUPT", "CLOSED"];
+            const randomStamp = stamps[Math.floor(Math.random() * stamps.length)];
+            document.getElementById('detailStamp').innerText = randomStamp;
+
+            openModal('projectDetailModal');
+        }
+
+        // FILTER FUNCTION
+        function filterProjects(sector, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            if(btn) btn.classList.add('active');
+
+            if (sector === 'all') {
+                render(projects);
+            } else {
+                const filtered = projects.filter(p => p.sector === sector);
+                render(filtered);
+            }
+        }
+
+        // INTERACTIVE STATS FILTER
+        function filterByCause(causeKey, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.stat-box').forEach(b => b.classList.remove('active-filter'));
+            btn.classList.add('active-filter');
+
+            const filtered = projects.filter(p => p.cause.toLowerCase().includes(causeKey.toLowerCase()));
+            render(filtered);
+            document.getElementById('archive').scrollIntoView();
+        }
+
+        // TOGGLE FAQ
+        function toggleFaq(element) {
+            element.classList.toggle('active');
+        }
+
+        // SUBMIT FORM
+        function handleSubmit(e) {
+            e.preventDefault();
+            const title = document.getElementById('pTitle').value;
+            const cause = document.getElementById('pCause').value;
+            const desc = document.getElementById('pDesc').value;
+            const sector = document.getElementById('pSector').value;
+            const lastWords = document.getElementById('pLastWords').value;
+            const confession = document.getElementById('pConfession').value;
+
+            projects.unshift({ 
+                title, cause, desc, sector, lastWords, confession,
+                img: "https://images.unsplash.com/photo-1551817958-c1993e644173?w=800" 
+            });
+            
+            render();
+            
+            document.getElementById('dcName').innerText = title;
+            document.getElementById('dcCause').innerText = cause.toUpperCase();
+            document.getElementById('dcDate').innerText = new Date().getFullYear();
+
+            e.target.style.display = 'none';
+            document.getElementById('downloadBtnArea').style.display = 'block';
+        }
+
+        // CERTIFICATE GENERATOR
+        function downloadCertificate() {
+            const certNode = document.getElementById('deathCertificateTemplate');
+            
+            html2canvas(certNode, { scale: 2 }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = 'Death-Certificate.png';
+                link.href = canvas.toDataURL();
+                link.click();
+                
+                closeModal('submitModal');
+                document.getElementById('deathForm').style.display = 'block';
+                document.getElementById('deathForm').reset();
+                document.getElementById('downloadBtnArea').style.display = 'none';
+            });
+        }
+
+        // MODALS
+        function openModal(id) { document.getElementById(id).style.display = 'flex'; }
+        function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+        
+        // LEGAL CONTENT
+        function openLegal(type) {
+            const title = document.getElementById('legalTitle');
+            const body = document.getElementById('legalText');
+            openModal('legalModal');
+
+            if (type === 'terms') {
+                title.innerText = "Terms of Service";
+                body.innerText = "SECTION 1: ACCEPTANCE OF DEFEAT\nBy using this site, you acknowledge that failure is a part of life.\n\nSECTION 2: CONTENT OWNERSHIP\nYou retain the rights to your failed ideas, mostly because nobody else wants them.\n\nSECTION 3: LIABILITY\nWe are not responsible for any emotional damage caused by realizing how much money you wasted on a domain name you never used.";
+            } else if (type === 'privacy') {
+                title.innerText = "Privacy Policy";
+                body.innerText = "1. DATA COLLECTION\nWe collect the tears of entrepreneurs (metaphorically).\n\n2. SHARING\nWe do not sell your data to third parties. They are not interested in your failed startup ideas either.\n\n3. COOKIES\nWe use cookies to ensure the site runs. Not the chocolate chip kind. Sadly.";
+            } else {
+                title.innerText = "Disclaimer";
+                body.innerText = "Reading these stories may cause second-hand embarrassment. Proceed with caution.";
+            }
+        }
+
+        window.onclick = function(e) {
+            if (e.target.classList.contains('modal')) {
+                e.target.style.display = 'none';
+            }
+        }
+
+        render();
+    </script>
+</body>
+</html>
